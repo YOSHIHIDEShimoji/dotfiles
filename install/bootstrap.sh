@@ -413,6 +413,28 @@ if [[ "$IS_MAC" == true ]]; then
 fi
 
 # ════════════════════════════════════════════════════════════
+#  WSL 固有: Windows 側の設定（reg.exe 経由）
+# ════════════════════════════════════════════════════════════
+if [[ "$IS_WSL" == true ]]; then
+	# \\wsl.localhost を「ローカルイントラネット」ゾーンに登録する。
+	# ホスト名にドットを含むため既定ではインターネットゾーン扱いになり、エクスプローラーで
+	# WSL 内のファイルをコピー/移動するたびに "<名前>:Zone.Identifier"（ZoneId=3）が生成される。
+	# （\\wsl$ は UNCAsIntranet で元々イントラネット扱い。SaveZoneInformation=1 ではこれは止まらない）
+	# HKCU なので管理者権限不要・再起動後も保持。/f で上書きするため何度実行しても同じ結果になる。
+	# 元に戻す: reg.exe delete '<下の ZONE_KEY>' /f
+	ZONE_KEY='HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings\ZoneMap\Domains\wsl.localhost'
+	if command -v reg.exe &>/dev/null; then
+		if reg.exe add "$ZONE_KEY" /v file /t REG_DWORD /d 1 /f >/dev/null 2>&1; then
+			info "wsl.localhost をローカルイントラネットゾーンに登録しました（Zone.Identifier の生成を抑止）。"
+		else
+			warn "wsl.localhost のゾーン登録に失敗しました（任意設定のため続行）。"
+		fi
+	else
+		warn "reg.exe が見つからないため wsl.localhost のゾーン登録をスキップしました（Windows 相互運用が無効?）。"
+	fi
+fi
+
+# ════════════════════════════════════════════════════════════
 #  VS Code 拡張機能
 # ════════════════════════════════════════════════════════════
 # WSL では Windows 側の VS Code を Remote-WSL 経由で使うため、WSL 内には入れない。

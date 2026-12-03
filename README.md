@@ -74,6 +74,8 @@ bash ~/dotfiles/install/bootstrap.sh
 
 `bootstrap.sh` が OS を自動判定し、macOS では Homebrew + `install/Brewfile`、Linux/WSL では apt + `install/Aptfile` の経路を通ります。WSL では GUI アプリ（Chrome / VS Code / ghostty）と Karabiner 等の macOS 専用設定は導入されません。
 
+WSL では Windows 側の設定として、`\\wsl.localhost` をローカルイントラネットゾーンに登録します（`reg.exe`・HKCU のみ・管理者権限不要）。既定のインターネットゾーン扱いのままだと、エクスプローラーで WSL 内のファイルをコピー/移動するたびに `<ファイル名>:Zone.Identifier` が生成されるためです。
+
 セットアップ後、WSL では以下を Windows 側で行ってください。
 
 - **Nerd Fonts** — starship のアイコン表示に必要。[Nerd Fonts](https://www.nerdfonts.com/font-downloads) から導入し、Windows Terminal のプロファイル設定でフォントフェイスに指定する

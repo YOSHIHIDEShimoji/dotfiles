@@ -44,7 +44,7 @@ bash ~/dotfiles/install/bootstrap.sh
 
 ## 共有ファイル内で OS 分岐しているもの（編集時は全 OS の枝を保つ）
 
-- `install/bootstrap.sh` — `IS_MAC` / `IS_WSL` で分岐。パッケージ経路・LaunchAgents・pmset sudoers・iCloud リンク vs apt リポジトリ追加・`chsh`・`fd`/`bat` 別名リンク・starship/zoxide/delta の個別導入
+- `install/bootstrap.sh` — `IS_MAC` / `IS_WSL` で分岐。パッケージ経路・LaunchAgents・pmset sudoers・iCloud リンク vs apt リポジトリ追加・`chsh`・`fd`/`bat` 別名リンク・starship/zoxide/delta の個別導入・（WSL のみ）`reg.exe` で `wsl.localhost` をイントラネットゾーンに登録（エクスプローラーでのコピー時に `:Zone.Identifier` が生成されるのを抑止）
 - `zsh/exports.sh` — PATH（Homebrew/TeX/Java は Mac のみ、WSL は Windows 側 VS Code の bin を追加）
 - `zsh/zshrc` — プラグインの探索先（brew の share 配下 / `/usr/share/...`）、fzf 統合（`--zsh` 非対応の古い apt 版はシステム統合ファイルを使う）
 - `zsh/aliases.sh` — clipboard（`clip.exe` / `xclip`）
